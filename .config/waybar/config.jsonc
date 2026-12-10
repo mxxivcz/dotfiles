@@ -2,13 +2,14 @@
   {
     "name": "topbar",
     "layer": "top",
+    "output": "eDP-1",
     "position": "top",
     "height": 20,
     "modules-left": [
-      "hyprland/workspaces"
+      "sway/workspaces"
     ],
     "modules-center": [
-      "hyprland/window"
+      "sway/window"
     ],
     "modules-right": [
       "battery#bat2",
@@ -100,7 +101,7 @@
         "power-saver": ""
       }
     },
-    "hyprland/workspaces": {
+    "sway/workspaces": {
       "cursor": "pointer",
       "on-click": "activate",
       "active-only": false,
@@ -149,7 +150,7 @@
         "blueman-manager": ""
       }
     },
-    "hyprland/window": {
+    "sway/window": {
       "format": "{}",
       "rewrite": {
         "(.*) — Mozilla Firefox": "$1"
