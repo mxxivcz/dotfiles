@@ -36,6 +36,13 @@ unalias gm
 alias vim=nvim
 alias vi=nvim
 alias t='tock -m -c -f ""'
+alias dva='ssh vita2@127.0.0.1'
+alias chrome-claude='google-chrome --remote-debugging-port=9222 --user-data-dir=$HOME/.chrome-debug-profile' 
+alias prosim=sudo
+
+export GOPATH=$HOME/.go
+
+export JAVA_HOME=/usr/lib/jvm/java-latest-openjdk
 
 export PATH=$PATH:$HOME/.local/bin
 export PATH=$PATH:$HOME/.go/bin
@@ -46,6 +53,7 @@ export ANDROID_HOME=$HOME/.local/opt/Android/Sdk
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:$ANDROID_HOME/tools
 export PATH=$PATH:$ANDROID_HOME/build-tools/23.0.3
+export PATH=$PATH:$HOME/.local/opt/android-studio/jbr/bin
 
 _gen_fzf_default_opts() {
   local base03="234"
@@ -74,6 +82,8 @@ _gen_fzf_default_opts() {
 }
 _gen_fzf_default_opts
 export FZF_DEFAULT_COMMAND='ag -l --path-to-ignore ~/.ignore --nocolor --hidden -g ""'
+export PATH=$PATH:/home/vita/.spicetify
+export PATH=/home/vita/.opencode/bin:$PATH
 
 bindkey -r "^U"
 bindkey '^w' history-incremental-search-backward
@@ -122,7 +132,6 @@ function layout-extonly {
   xrandr-smart --output '!(eDP-*)' --auto
 }
 
-# source /home/vita/Sources/zmk/zephyr/zephyr-env.sh
 n ()
 {
   # Block nesting of nnn in subshells
@@ -131,12 +140,14 @@ n ()
       return
   }
 
+  tmux rename-window nnn
+
   export NNN_FIFO='/tmp/nnn.fifo'
   export NNN_TMPFILE="${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.lastd"
 
   export NNN_PLUG='e:!&easytag "$nnn";p:preview-tui;s:local/split-folder;o:fzopen;c:fzcd;m:nmount'
 
-  export NNN_BMS="d:$HOME/Downloads;a:$HOME/Audio/Audiobooks"
+  export NNN_BMS="d:$HOME/Downloads;a:$HOME/Audio/Audiobooks;m:/run/media/vita"
   export NNN_COLORS="5236"
 
   export sel=${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.selection
@@ -147,5 +158,15 @@ n ()
     . "$NNN_TMPFILE"
     rm -f -- "$NNN_TMPFILE" > /dev/null
   }
+
+  tmux rename-window zsh
 }
+
+#compdef zmk
+
+_zmk_completion() {
+  eval $(env _TYPER_COMPLETE_ARGS="${words[1,$CURRENT]}" _ZMK_COMPLETE=complete_zsh zmk)
+}
+
+compdef _zmk_completion zmk
 
