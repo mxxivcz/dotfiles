@@ -1,136 +1,94 @@
 return {
 	{
-		dir = "~/Sources/orgmode",
-		event = "VeryLazy",
-		ft = { "org" },
+		"xheisenbugx/org.nvim",
+		main = "org",
+		lazy = false,
 		config = function()
 			local directory = (os.getenv("ROAMDB") == "work") and "~/Work/Org" or "~/Nextcloud/Org"
 
-			require("orgmode").setup({
-				org_agenda_files = { directory .. "/**/*" },
-				org_startup_indented = true,
-				org_adapt_indentation = false,
-				org_agenda_span = "day",
-				org_default_notes_file = directory .. "/Inbox.org",
-				org_todo_keywords = { "TODO(t)", "MSG(m)", "CALL(c)", "BLOCKED(b)", "|", "DONE(d)" },
-				org_todo_keyword_faces = {
-					TODO = ":background #000000 :foreground red",
-					BLOCKED = ":foreground blue :weight bold",
-					DONE = ":background #FFFFFF :slant italic :underline on",
+			local opts = {
+				org_directory = directory,
+				agenda_files = { directory .. "/**/*.org" },
+				default_notes_file = directory .. "/Inbox.org",
+
+				agenda = {
+					span = "day",
 				},
+
+				adapt_indentation = true,
+				startup_folded = "overview",
+
+				capture = {},
+
+				ui = {
+					indent_mode = true,
+					bullets = { "󱓻", "󰇽", "▶", "◍" },
+					todo_keyword_faces = {
+						BLOCKED = ":foreground #dc322f :foreground #fdf6e3",
+						DONE = ":background #859900 :foreground #fdf6e3",
+						TODO = ":background #268bd2 :foreground #fdf6e3",
+					},
+				},
+
+				extensions = {
+					cli = {
+						install_dir = "~/.local/bin",
+					},
+					roam = {
+						directory = directory,
+						dailies = {
+							directory = "Daily/",
+						},
+						capture_templates = {
+							d = {
+								description = "default",
+								type = "plain",
+								template = "%?",
+								target = "${slug}.org",
+								head = "#+title: ${title}\n",
+								unnarrowed = true,
+							},
+						},
+					},
+				},
+
 				mappings = {
 					org = {
-						org_todo = "<prefix>t",
-						org_set_tags_command = "<prefix>T",
+						meta_left = ":tabprevious<cr>",
+						meta_right = ":tabnext<cr>",
 					},
 				},
-			})
+			}
 
-			vim.api.nvim_create_autocmd("FileType", {
-				pattern = { "org" },
-				callback = function()
-					vim.opt.wrap = true
-					vim.opt.linebreak = true
-				end,
-			})
-		end,
-	},
-	{
-		dir = "~/Sources/org-roam.nvim",
-		dependencies = {
-			{
-				"nvim-orgmode/orgmode",
-			},
-		},
-		config = function()
-			local roam = require("org-roam")
-			local directory = (os.getenv("ROAMDB") == "work") and "~/Work/Org" or "~/Nextcloud/Org"
-			local dbFile = (os.getenv("ROAMDB") == "work") and "db-work" or "db-personal"
+			require("org").setup(opts)
 
-			roam.setup({
-				directory = directory,
-				database = {
-					path = os.getenv("HOME") .. "/.local/share/nvim/org-roam.nvim/" .. dbFile,
-				},
-				extensions = {
-					dailies = {
-						directory = "Daily",
-					},
-				},
-				templates = {
-					f = {
-						description = "default",
-						template = "%?",
-						target = "%[title].org",
-					},
-					t = {
-						description = "Task",
-						template = { "* TODO %?", "SCHEDULED: %^u" },
-						target = "Tasks.org",
-					},
-				},
-			})
-			vim.keymap.set("i", "<a-o>", roam.api.insert_node)
-			vim.keymap.set("n", "<a-o>", roam.api.insert_node)
+			vim.keymap.set("n", "<leader>nf", ":Org roam_node_find<enter>")
+			vim.keymap.set("n", "<leader>nn", ":Org roam_dailies_goto_today<enter>")
 
 			vim.cmd([[
-        highlight OrgHeadlineLevel2 guifg=#FF5733 guibg=#333333 gui=bold  
+        highlight OrgHeadlineLevel1 guifg=#dc322f
+        highlight OrgHeadlineLevel2 guifg=#2aa198
+        highlight OrgHeadlineLevel3 guifg=#268bd2
+        highlight OrgHeadlineLevel4 guifg=#859900
       ]])
 		end,
 	},
-	{
-		"chrishrb/gx.nvim",
-		keys = { { "gx", "<cmd>Browse<cr>", mode = { "n", "x" } } },
-		cmd = { "Browse" },
-		init = function()
-			vim.g.netrw_nogx = 1
-		end,
-		config = function()
-			require("gx").setup({
-				handlers = {
-					plugin = true,
-					github = false,
-					brewfile = false,
-					package_json = false,
-					search = false,
-					go = false,
-					jira = {
-						name = "jira",
-						filetype = { "org" },
-						handle = function(mode, line, _)
-							local ticket = require("gx.helper").find(line, mode, "(%u+-%d+)")
-							if ticket and #ticket < 20 then
-								return "https://pricefx.atlassian.net/browse/" .. ticket
-							end
-						end,
-					},
-				},
-			})
-		end,
-	},
-	{
-		"akinsho/org-bullets.nvim",
-		opts = {
-			symbols = {
-				list = "◉",
-				headlines = { "󱓻", "󰇽", "▶", "◍" },
-			},
-			concealcursor = true,
-		},
-	},
-	{
-		"hamidi-dev/org-super-agenda.nvim",
-		config = function()
-			require("org-super-agenda").setup({
-				org_files = { "~/Nextcloud/Org/**/*" },
-				org_directories = { "~/Nextcloud/Org/" },
-			})
-		end,
-	},
-	{
-		dir = "~/Sources/live-preview.nvim",
-		dependencies = {
-			"ibhagwan/fzf-lua",
-		},
-	},
 }
+
+-- return {
+-- 	{
+-- 		"kristijanhusak/org-lsp",
+-- 		build = ":OrgLspDownload",
+-- 		init = function()
+-- 			vim.g.org_lsp = {
+-- 				settings = {
+-- 					org_agenda_files = { "~/Nextcloud/Org" },
+-- 					org_roam_enabled = true,
+-- 					org_roam_directory = "~/Nextcloud/Org",
+-- 					org_bullets_mode = true,
+-- 					virtual_indent = true,
+-- 				},
+-- 			}
+-- 		end,
+-- 	},
+-- }

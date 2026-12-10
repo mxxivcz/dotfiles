@@ -1,4 +1,22 @@
 return {
+	{ "EdenEast/nightfox.nvim" },
+	{
+		"e-ink-colorscheme/e-ink.nvim",
+		priority = 1000,
+		config = function()
+			vim.opt.background = "light"
+		end,
+	},
+	{
+		"WeiTing1991/suannhai.nvim",
+		lazy = false,
+		priority = 1000,
+		build = "python3 scripts/sync-palettes.py",
+		config = function()
+			require("suannhai").setup({})
+			-- vim.cmd.colorscheme("suannhai-jiufen")
+		end,
+	},
 	-- https://github.com/leonasdev/.dotfiles/blob/master/.config/nvim/lua/plugins/colorscheme.lua#L20
 	{
 		"catgoose/nvim-colorizer.lua",

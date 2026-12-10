@@ -1,10 +1,9 @@
 return {
 	{
-		"mistweaverco/kulala.nvim",
-		ft = { "http", "rest" },
-		opts = {
-			global_keymaps = true,
-			winbar = false,
-		},
+		"lima1909/resty.nvim",
+		dependencies = { "nvim-lua/plenary.nvim" },
+		config = function()
+			vim.keymap.set({ "n", "v" }, "<leader>rr", ":Resty run<Enter>")
+		end,
 	},
 }

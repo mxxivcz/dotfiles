@@ -1,9 +1,18 @@
 return {
-	"iamcco/markdown-preview.nvim",
-	cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-	build = "cd app && yarn install",
-	init = function()
-		vim.g.mkdp_filetypes = { "markdown" }
-	end,
-	ft = { "markdown" },
+	{
+		"timantipov/md-table-tidy.nvim",
+		opts = {
+			padding = 1,
+			keymap = {
+				table_tidy = "<leader>mt",
+				table_tidy_all = "<leader>ma",
+			},
+		},
+	},
+	{
+		"brianhuster/live-preview.nvim",
+		dependencies = {
+			"ibhagwan/fzf-lua",
+		},
+	},
 }

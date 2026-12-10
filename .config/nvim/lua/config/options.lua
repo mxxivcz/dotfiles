@@ -34,3 +34,7 @@ vim.lsp.config("ts_ls", {
 })
 
 vim.lsp.enable("ts_ls")
+
+vim.cmd([[
+  highlight MatchParen guibg=#b58900 guifg=#073642
+]])
