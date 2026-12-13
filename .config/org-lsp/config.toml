@@ -1,0 +1,7 @@
+org_agenda_files = ["~/Nextcloud/Org"]
+org_todo_keywords = ["TODO(t)", "NEXT(n)", "WAIT(w@/!)", "|", "DONE(d!)", "CANCELLED(c@)"]
+org_log_done = "time"
+org_log_into_drawer = true
+org_refile_targets = [{ files = "agenda", maxlevel = 2 }]
+org_agenda_span = "day"
+org_agenda_start_on_weekday = 0
